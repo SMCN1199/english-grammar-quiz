@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy English Grammar & Quiz</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --accent-color: #2a9d8f;
+            --card-bg: #ffffff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            position: relative;
+            background-color: #264653;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Navigasi atas - Sama persis dengan halaman sebelumnya */
+        nav {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        nav a:hover {
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Bagian Materi Ringkas */
+        .lesson-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .lesson-section h2 {
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+
+        .grid-tenses {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid-tenses { grid-template-columns: 1fr; }
+        }
+
+        .tense-card {
+            background: #f8fafd;
+            padding: 1rem;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        /* Bagian Kuis */
+        .quiz-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .quiz-section h2 {
+            color: #e76f51;
+            margin-top: 0;
+        }
+
+        .question-box {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .question-box p {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .options label {
+            display: block;
+            margin: 0.3rem 0;
+            cursor: pointer;
+        }
+
+        /* Tombol Submit */
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #21867a;
+        }
+
+        #result-box {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" style="border-bottom: 2px solid white; padding-bottom: 2px;">Home</a>
+            <a href="about.html">About Me</a>
+        </nav>
+        <h1 style="margin: 0; font-size: 2.5rem;">English Learning</h1>
+        <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Help you learn the basics of English grammar in 5 minutes!</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="lesson-section">
+            <h2>The 4 Core Tenses You Must Know</h2>
+            <p>Grammar sounds scary, but it's just a time machine. It tells us <em>when</em> something happens. Here are the four most common tenses used in daily conversation:</p>
+            
+            <div class="grid-tenses">
+                <div class="tense-card">
+                    <h3>1. Present Simple</h3>
+                    <p>Used for daily habits or facts.</p>
+                    <strong>Formula:</strong> Subject + Verb 1<br>
+                    <strong>Example:</strong> "I <u>study</u> everyday."
+                </div>
+                <div class="tense-card">
+                    <h3>2. Past Simple</h3>
+                    <p>Used for things that already finished.</p>
+                    <strong>Formula:</strong> Subject + Verb 2<br>
+                    <strong>Example:</strong> "I <u>visited</u> Bali last year."
+                </div>
+                <div class="tense-card">
+                    <h3>3. Present Continuous</h3>
+                    <p>Used for actions happening right now.</p>
+                    <strong>Formula:</strong> Am/Is/Are + Verb-ing<br>
+                    <strong>Example:</strong> "We <u>are learning</u> English now."
+                </div>
+                <div class="tense-card">
+                    <h3>4. Future Simple</h3>
+                    <p>Used for plans in the future.</p>
+                    <strong>Formula:</strong> Subject + Will + Verb 1<br>
+                    <strong>Example:</strong> "I <u>will buy</u> a PC tomorrow."
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <h2>Test Your Skills!</h2>
+            <p>Answer these 10 simple questions below to check your understanding.</p>
+            
+            <form id="quizForm">
+                <div class="question-box">
+                    <p>1. He ______ to campus by motorcycle every morning.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="A"> A. go</label>
+                        <label><input type="radio" name="q1" value="B"> B. goes</label>
+                        <label><input type="radio" name="q1" value="C"> C. gone</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>2. Listen! The lecturer ______ the programming logic right now.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="A"> A. is explaining</label>
+                        <label><input type="radio" name="q2" value="B"> B. explains</label>
+                        <label><input type="radio" name="q2" value="C"> C. explained</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>3. Yesterday, Ian ______ a brand new graphics card for his PC.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="A"> A. buy</label>
+                        <label><input type="radio" name="q3" value="B"> B. buys</label>
+                        <label><input type="radio" name="q3" value="C"> C. bought</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>4. Don't worry, they ______ the group assignment tomorrow.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="A"> A. will finish</label>
+                        <label><input type="radio" name="q4" value="B"> B. finished</label>
+                        <label><input type="radio" name="q4" value="C"> C. are finishing</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>5. She ______ a laptop with an Intel Core Ultra processor.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="A"> A. have</label>
+                        <label><input type="radio" name="q5" value="B"> B. having</label>
+                        <label><input type="radio" name="q5" value="C"> C. has</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>6. We have ______ this metal music concert twice.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="A"> A. see</label>
+                        <label><input type="radio" name="q6" value="B"> B. seen</label>
+                        <label><input type="radio" name="q6" value="C"> C. saw</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>7. This is my code. It belongs to ______.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="A"> A. me</label>
+                        <label><input type="radio" name="q7" value="B"> B. I</label>
+                        <label><input type="radio" name="q7" value="C"> C. mine</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>8. The computer monitor is placed ______ the desk.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="A"> A. in</label>
+                        <label><input type="radio" name="q8" value="B"> B. on</label>
+                        <label><input type="radio" name="q8" value="C"> C. under</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>9. The new SSD works very ______ compared to the old HDD.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="A"> A. fast</label>
+                        <label><input type="radio" name="q9" value="B"> B. fastly</label>
+                        <label><input type="radio" name="q9" value="C"> C. slow</label>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <p>10. Look at the sky! The soothing rain ______ to fall.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="A"> A. is starting</label>
+                        <label><input type="radio" name="q10" value="B"> B. started</label>
+                        <label><input type="radio" name="q10" value="C"> C. starts</label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-submit" onclick="checkAnswers()">Submit Answers</button>
+            </form>
+
+            <div id="result-box"></div>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; background-color: #264653; color: white; margin-top: 3rem;">
+        <p>&copy; Fun English Learning Guide. I can do</p>
+    </footer>
+
+    <script>
+        function checkAnswers() {
+            // Kunci jawaban benar
+            const correctAnswers = {
+                q1: 'B', q2: 'A', q3: 'C', q4: 'A', q5: 'C',
+                q6: 'B', q7: 'A', q8: 'B', q9: 'A', q10: 'A'
+            };
+
+            let score = 0;
+            const form = document.getElementById('quizForm');
+            
+            // Periksa jawaban satu per satu
+            for (let i = 1; i <= 10; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = form.elements[questionName].value;
+                
+                if (selectedOption === correctAnswers[questionName]) {
+                    score++;
+                }
+            }
+
+            // Tampilkan hasil kotak skor
+            const resultBox = document.getElementById('result-box');
+            resultBox.style.display = 'block';
+            
+            if (score >= 7) {
+                resultBox.style.backgroundColor = '#d4edda';
+                resultBox.style.color = '#155724';
+                resultBox.innerHTML = `Great job, Bung! You scored ${score} out of 10! 🎉`;
+            } else {
+                resultBox.style.backgroundColor = '#f8d7da';
+                resultBox.style.color = '#721c24';
+                resultBox.innerHTML = `Keep practicing! You scored ${score} out of 10. 👍`;
+            }
+        }
+    </script>
+</body>
+</html>
